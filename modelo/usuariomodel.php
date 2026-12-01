@@ -9,9 +9,25 @@ class UsuarioModel{
         $this->pdo = $pdo;
     }
 
-    public function obtenerEmailUsuario(){
-
+    public function obtenerEmailUsuario(string $email){
+        $sql = "SELECT * FROM usuarios where email = :email";
+        $sentencia = $this->pdo->prepare($sql);
+        $sentencia->bindParam(":email",$email);
+        $sentencia->setFetchMode(PDO::FETCH_ASSOC);
+        $sentencia->execute();
+        return $sentencia->fetchAll(); 
     }
+
+    public function crearUsuario(string $nombre, string $email, string $password){
+        $sql = "INSERT INTO usuarios (nombre, email, password) VALUES (:nombre, :email, :password)";
+        $sentencia = $this->pdo->prepare($sql);
+        $sentencia->bindParam(":nombre", $nombre);
+        $sentencia->bindParam(":email", $email);
+        $sentencia->bindParam(":password", $password);
+        return $sentencia->execute();
+    }
+
+
 
 }
 
