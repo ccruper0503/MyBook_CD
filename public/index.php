@@ -10,18 +10,37 @@ use controlador\BibliotecaController;
 
 try {
     $pdo = new PDO(DNS, USUARIO, CONTRASEÑA, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-
-    $usuario = new UsuarioModel($pdo);
-    $controlador = new BibliotecaController($usuario);
-    $controlador->procesar();
-
-
 } catch (PDOException $e) {
-    exit("❌ Error: No se ha podido conectar con la base de datos. Por favor intentelo más tarde"); 
+    exit("❌ Error: No se ha podido conectar con la base de datos. Por favor intentelo más tarde");
 }
 
-require __DIR__ . '/../vista/bibliotecaview.php';
-require __DIR__ . '/../vista/loginview.php';
-require __DIR__ . '/../vista/registroview.php';
+$usuario = new UsuarioModel($pdo);
+$controlador = new BibliotecaController($usuario);
+
+$accion = $_POST['accion'] ?? 'login';
+
+switch ($accion) {
+    case 'registro':
+        $vista = $controlador->procesarRegistro();
+        break;
+    case 'logout':
+        $vista = $controlador->procesarCerrarSesion();
+        break;
+    case 'biblioteca':
+        $vista = $controlador->obtenerLibro();
+        break;
+    case 'anadir':
+        $vista = $controlador->agregarLibro();
+        break;
+    case 'cambiar':
+        $vista = $controlador->cambiarEstado();
+        break;
+    case 'eliminar':
+        $vista = $controlador->eliminarLibro();
+        break;
+    default:
+        $vista = $controlador->procesarLogin();
+}
+require __DIR__ . '/../vista/' . $vista . '.php';
 
 ?>
