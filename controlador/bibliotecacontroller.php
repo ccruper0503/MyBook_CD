@@ -1,55 +1,48 @@
 <?php
 namespace controlador;
-use modelo\UsuarioModel;
 
-class BibliotecaController{
-    private UsuarioModel $usuario;
+use modelo\LibroModel;
 
-    public function __construct(UsuarioModel $usuario)
-    {
-        $this->usuario = $usuario;
+class BibliotecaController {
+    private LibroModel $libroModel;
+
+    public function __construct(LibroModel $libroModel) {
+        $this->libroModel = $libroModel;
     }
 
-    //ESTA ES LA PARTE DE LOS USUARIOS
+    public function procesar(): array {
+        $errores = [];
+        $accion = $_GET['accion'] ?? '';
 
-    public function procesarRegistro(){
-        /*En otro Scrum se realiza exactamente para el 8*/
-        return 'registroview';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $accion === 'anadir') {
+            $errores = $this->agregarLibro();
+        }
+
+        return [
+            'errores' => $errores
+        ];
     }
 
-    public function procesarLogin(){
-        /*En otro Scrum se realiza exactamente para el 9*/
-        return 'loginview';
-    }
+    public function agregarLibro(): array {
+        $errores = [];
 
-    public function procesarCerrarSesion(){
-        /*Para eliminar la sesión activa
-        En otro scrum se realiza exactamente para el 9
-        */
-        return 'loginview';
-    }
+        if (!isset($_SESSION['usuario_id'])) {
+            $errores[] = 'Debes iniciar sesión para añadir libros.';
+            return $errores;
+        }
 
-    //ESTA ES LA PARTE DE LA LIBRERIA
-        public function obtenerLibro(){
-        //scrum13
-        return 'bibliotecaview';
-    }
+        $titulo = trim($_POST['titulo'] ?? '');
 
-    public function agregarLibro(){
-        //scrum12
-        return 'bibliotecaview';
-    }
+        if ($titulo === '') {
+            $errores[] = 'El título es obligatorio.';
+        } elseif (strlen($titulo) > 150) {
+            $errores[] = 'El título no puede tener más de 150 caracteres.';
+        } else {
+            $this->libroModel->agregarLibro((int)$_SESSION['usuario_id'], $titulo);
+            header('Location: index.php?accion=biblioteca');
+            exit;
+        }
 
-    public function cambiarEstado(){
-        //scrum14
-        return 'bibliotecaview';
-    }
-
-    public function eliminarLibro(){
-        //scrum15
-        return 'bibliotecaview';
+        return $errores;
     }
 }
-
-
-?>

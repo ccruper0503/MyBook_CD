@@ -1,4 +1,7 @@
 <?php
+namespace modelo;
+use PDO;
+
 class LibroModel{
     private PDO $pdo;
 
@@ -24,9 +27,8 @@ class LibroModel{
         $sentencia = $this->pdo->prepare($sql);
         $sentencia->bindParam(':titulo', $titulo);
         $sentencia->bindParam(':usuario_id', $usuarioId);
-        $sentencia->execute();
-        
-        }
+        return $sentencia->execute();
+    }
     public function cambiarEstado(int $id, int $usuarioId, int $leido){
         $sql = 'UPDATE libros SET leido = :leido WHERE id = :id AND usuario_id = :usuario_id';
 
@@ -34,7 +36,7 @@ class LibroModel{
         $sentencia->bindParam(':leido', $leido);
         $sentencia->bindParam(':id', $id);
         $sentencia->bindParam(':usuario_id', $usuarioId);
-        $sentencia->execute();
+        return $sentencia->execute();
     }
 
     public function eliminarLibro(int $id, int $usuarioId){
@@ -43,7 +45,7 @@ class LibroModel{
         $sentencia = $this->pdo->prepare($sql);
         $sentencia->bindParam(':id', $id);
         $sentencia->bindParam(':usuario_id', $usuarioId);
-        $sentencia->execute();
+        return $sentencia->execute();
     }
 
 }
