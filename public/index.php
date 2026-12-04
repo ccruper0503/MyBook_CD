@@ -3,10 +3,14 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/../config.php';
 require __DIR__ . '/../modelo/usuariomodel.php';
+require __DIR__ . '/../modelo/libromodel.php';
+require __DIR__ . '/../controlador/usuariocontroller.php';
 require __DIR__ . '/../controlador/bibliotecacontroller.php';
 
 use modelo\UsuarioModel;
 use controlador\BibliotecaController;
+use controlador\UsuarioController;
+use modelo\LibroModel;
 
 try {
     $pdo = new PDO(DNS, USUARIO, CONTRASEÑA, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -15,31 +19,33 @@ try {
 }
 
 $usuario = new UsuarioModel($pdo);
-$controlador = new BibliotecaController($usuario);
+$libro = new LibroModel($pdo);
+$controladorbiblio = new BibliotecaController($libro);
+$controladoruser = new UsuarioController($usuario);
 
 $accion = $_POST['accion'] ?? 'login';
 
 switch ($accion) {
     case 'registro':
-        $vista = $controlador->procesarRegistro();
+        $vista = $controladoruser->procesarRegistro();
         break;
     case 'logout':
-        $vista = $controlador->procesarCerrarSesion();
+        $vista = $controladoruser->procesarCerrarSesion();
         break;
     case 'biblioteca':
-        $vista = $controlador->obtenerLibro();
+        $vista = $controladorbiblio->procesar();
         break;
     case 'anadir':
-        $vista = $controlador->agregarLibro();
+        $vista = $controladorbiblio->agregarLibro();
         break;
-    case 'cambiar':
-        $vista = $controlador->cambiarEstado();
+    /*case 'cambiar':
+        $vista = $controladorbiblio->cambiarEstado();
         break;
     case 'eliminar':
-        $vista = $controlador->eliminarLibro();
-        break;
+        $vista = $controladorbiblio->eliminarLibro();
+        break;*/
     default:
-        $vista = $controlador->procesarLogin();
+        $vista = $controladoruser->procesarLogin();
 }
 require __DIR__ . '/../vista/' . $vista . '.php';
 
