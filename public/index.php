@@ -3,9 +3,11 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/../config.php';
 require __DIR__ . '/../modelo/usuariomodel.php';
+require __DIR__ . '/../modelo/libromodel.php';
 require __DIR__ . '/../controlador/bibliotecacontroller.php';
 
 use modelo\UsuarioModel;
+use modelo\LibroModel;
 use controlador\BibliotecaController;
 
 try {
@@ -15,9 +17,10 @@ try {
 }
 
 $usuario = new UsuarioModel($pdo);
-$controlador = new BibliotecaController($usuario);
+$libroModel = new LibroModel($pdo);
+$controlador = new BibliotecaController($libroModel);
 
-$accion = $_POST['accion'] ?? 'login';
+$accion = $_GET['accion'] ?? $_POST['accion'] ?? 'login';
 
 switch ($accion) {
     case 'registro':
@@ -28,9 +31,13 @@ switch ($accion) {
         break;
     case 'biblioteca':
         $vista = $controlador->obtenerLibro();
+        $libros = $controlador->getLibros();
+        $errores = $controlador->getErrores();
         break;
     case 'anadir':
         $vista = $controlador->agregarLibro();
+        $libros = $controlador->getLibros();
+        $errores = $controlador->getErrores();
         break;
     case 'cambiar':
         $vista = $controlador->cambiarEstado();
