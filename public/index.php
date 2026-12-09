@@ -8,9 +8,9 @@ require __DIR__ . '/../controlador/usuariocontroller.php';
 require __DIR__ . '/../controlador/bibliotecacontroller.php';
 
 use modelo\UsuarioModel;
-use controlador\BibliotecaController;
-use controlador\UsuarioController;
 use modelo\LibroModel;
+use controlador\UsuarioController;
+use controlador\BibliotecaController;
 
 try {
     $pdo = new PDO(DNS, USUARIO, CONTRASEÑA, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
@@ -20,33 +20,43 @@ try {
 
 $usuario = new UsuarioModel($pdo);
 $libro = new LibroModel($pdo);
-$controladorbiblio = new BibliotecaController($libro);
 $controladoruser = new UsuarioController($usuario);
+$controladorbiblio = new BibliotecaController($libro);
 
-$accion = $_POST['accion'] ?? 'login';
+$botonRegistrar = isset($_POST['registrar']);
+$botonEntrar = isset($_POST['entrar']);
+$botonSalir = isset($_POST['salir']);
+$botonAnadir = isset($_POST['anadir']);
 
-switch ($accion) {
-    case 'registro':
-        $vista = $controladoruser->procesarRegistro();
-        break;
-    case 'logout':
-        $vista = $controladoruser->procesarCerrarSesion();
-        break;
-    case 'biblioteca':
-        $vista = $controladorbiblio->procesar();
-        break;
-    case 'anadir':
-        $vista = $controladorbiblio->agregarLibro();
-        break;
-    /*case 'cambiar':
-        $vista = $controladorbiblio->cambiarEstado();
-        break;
-    case 'eliminar':
-        $vista = $controladorbiblio->eliminarLibro();
-        break;*/
-    default:
-        $vista = $controladoruser->procesarLogin();
+$paginaRegistro = isset($_GET['registro']);
+$paginaBiblioteca = isset($_GET['biblioteca']);
+
+if ($botonRegistrar) {
+    $controladoruser->redirigirSiHaySesion();
+    $vista = $controladoruser->procesarRegistro();
+} elseif ($botonEntrar) {
+    $controladoruser->redirigirSiHaySesion();
+    $vista = $controladoruser->procesarLogin();
+} elseif ($botonSalir) {
+    $vista = $controladoruser->procesarCerrarSesion();
+} elseif ($botonAnadir) {
+    $controladoruser->comprobarSesion();
+    $vista = $controladorbiblio->agregarLibro();
+    $libros = $controladorbiblio->getLibros();
+    $errores = $controladorbiblio->getErrores();
+} elseif ($paginaRegistro) {
+    $controladoruser->redirigirSiHaySesion();
+    $vista = $controladoruser->procesarRegistro();
+} elseif ($paginaBiblioteca) {
+    $controladoruser->comprobarSesion();
+    $vista = $controladorbiblio->obtenerLibro();
+    $libros = $controladorbiblio->getLibros();
+    $errores = $controladorbiblio->getErrores();
+} else {
+    $controladoruser->redirigirSiHaySesion();
+    $vista = $controladoruser->procesarLogin();
 }
+
 require __DIR__ . '/../vista/' . $vista . '.php';
 
 ?>

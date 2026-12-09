@@ -14,9 +14,7 @@
             </ul>
         </nav>
     </header>
-        <?php if ($controladoruser->getError() !== ''){ ?>
-            <p role="alert"><mark><?php $controladoruser->getError() ?></mark></p>
-        <?php }?>
+
     <main class="container" style="max-width: 480px;">
         <article>
             <header>
@@ -24,23 +22,29 @@
                 <p>Accede a tus libros personales.</p>
             </header>
 
-            <form method="post" action="index.php">
-                <input type="hidden" name="accion" value="login">
+            <?php if ($controladoruser->getMensaje()) { ?>
+                <p><ins><?php echo $controladoruser->getMensaje(); ?></ins></p>
+            <?php } ?>
 
+            <?php if ($controladoruser->getError()) { ?>
+                <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
+            <?php } ?>
+
+            <form method="post" action="index.php">
                 <label for="email">Correo electrónico</label>
                 <input type="email" id="email" name="email" placeholder="nombre@ejemplo.test"
                        maxlength="150" required
-                       value="">
+                       value="<?php echo htmlspecialchars($controladoruser->getEmail()); ?>">
 
                 <label for="password">Contraseña</label>
                 <input type="password" id="password" name="password"
                        placeholder="Introduce tu contraseña" required>
 
-                <button type="submit">Entrar</button>
+                <button type="submit" name="entrar">Entrar</button>
             </form>
 
             <footer>
-                ¿No tienes cuenta? <a href="index.php">Regístrate aquí</a>
+                ¿No tienes cuenta? <a href="index.php?registro">Regístrate aquí</a>
             </footer>
         </article>
     </main>
