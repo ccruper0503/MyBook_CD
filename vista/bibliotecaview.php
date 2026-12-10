@@ -8,6 +8,10 @@
 <body>
     <h1>Mi biblioteca</h1>
 
+    <form action="index.php?accion=logout" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+
     <?php if (!empty($errores)): ?>
         <?php foreach ($errores as $error): ?>
             <p><?= htmlspecialchars($error) ?></p>
