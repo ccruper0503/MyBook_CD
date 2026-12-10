@@ -37,7 +37,7 @@ if ($accion == 'registro') {
     $vista = $controladorbiblio->obtenerLibro();
     $libros = $controladorbiblio->getLibros();
     $errores = $controladorbiblio->getErrores();
-} elseif ($accion == 'anadir') {
+} elseif ($accion == 'añadir') {
     $vista = $controladorbiblio->agregarLibro();
     $libros = $controladorbiblio->getLibros();
     $errores = $controladorbiblio->getErrores();
