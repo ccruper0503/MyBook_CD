@@ -23,40 +23,27 @@ $libro = new LibroModel($pdo);
 $controladoruser = new UsuarioController($usuario);
 $controladorbiblio = new BibliotecaController($libro);
 
-$botonRegistrar = isset($_POST['registrar']);
-$botonEntrar = isset($_POST['entrar']);
-$botonSalir = isset($_POST['salir']);
-$botonAnadir = isset($_POST['anadir']);
+$accion = $_GET['accion'] ?? $_POST['accion'] ?? 'login';
 
-$paginaRegistro = isset($_GET['registro']);
-$paginaBiblioteca = isset($_GET['biblioteca']);
+$controladoruser->comprobarAcceso($accion);
 
-if ($botonRegistrar) {
-    $controladoruser->redirigirSiHaySesion();
+if ($accion == 'registro') {
     $vista = $controladoruser->procesarRegistro();
-} elseif ($botonEntrar) {
-    $controladoruser->redirigirSiHaySesion();
+} elseif ($accion == 'login') {
     $vista = $controladoruser->procesarLogin();
-} elseif ($botonSalir) {
+} elseif ($accion == 'logout') {
     $vista = $controladoruser->procesarCerrarSesion();
-} elseif ($botonAnadir) {
-    $controladoruser->comprobarSesion();
+} elseif ($accion == 'biblioteca') {
+    $vista = $controladorbiblio->procesar();
+} elseif ($accion == 'anadir') {
     $vista = $controladorbiblio->agregarLibro();
-    $libros = $controladorbiblio->getLibros();
-    $errores = $controladorbiblio->getErrores();
-} elseif ($paginaRegistro) {
-    $controladoruser->redirigirSiHaySesion();
-    $vista = $controladoruser->procesarRegistro();
-} elseif ($paginaBiblioteca) {
-    $controladoruser->comprobarSesion();
-    $vista = $controladorbiblio->obtenerLibro();
-    $libros = $controladorbiblio->getLibros();
-    $errores = $controladorbiblio->getErrores();
+/*} elseif ($accion == 'cambiar') {
+    $vista = $controladorbiblio->cambiarEstado();
+} elseif ($accion == 'eliminar') {
+    $vista = $controladorbiblio->eliminarLibro();*/
 } else {
-    $controladoruser->redirigirSiHaySesion();
     $vista = $controladoruser->procesarLogin();
 }
-
 require __DIR__ . '/../vista/' . $vista . '.php';
 
 ?>

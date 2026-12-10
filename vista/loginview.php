@@ -22,29 +22,24 @@
                 <p>Accede a tus libros personales.</p>
             </header>
 
-            <?php if ($controladoruser->getMensaje()) { ?>
-                <p><ins><?php echo $controladoruser->getMensaje(); ?></ins></p>
-            <?php } ?>
-
-            <?php if ($controladoruser->getError()) { ?>
+            <?php if ($controladoruser->getError() != '') { ?>
                 <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
             <?php } ?>
 
-            <form method="post" action="index.php">
+            <form method="post" action="index.php?accion=login">
                 <label for="email">Correo electrónico</label>
                 <input type="email" id="email" name="email" placeholder="nombre@ejemplo.test"
-                       maxlength="150" required
-                       value="<?php echo htmlspecialchars($controladoruser->getEmail()); ?>">
+                       maxlength="150" required>
 
                 <label for="password">Contraseña</label>
                 <input type="password" id="password" name="password"
                        placeholder="Introduce tu contraseña" required>
 
-                <button type="submit" name="entrar">Entrar</button>
+                <button type="submit">Entrar</button>
             </form>
 
             <footer>
-                ¿No tienes cuenta? <a href="index.php?registro">Regístrate aquí</a>
+                ¿No tienes cuenta? <a href="index.php?accion=registro">Regístrate aquí</a>
             </footer>
         </article>
     </main>

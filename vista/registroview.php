@@ -13,7 +13,7 @@
                 <li><strong>📚 MyBook</strong></li>
             </ul>
             <ul>
-                <li><a href="index.php">Volver al login</a></li>
+                <li><a href="index.php?accion=login">Volver al login</a></li>
             </ul>
         </nav>
     </header>
@@ -25,20 +25,18 @@
                 <p>Regístrate para guardar tu biblioteca personal.</p>
             </header>
 
-            <?php if ($controladoruser->getError()) { ?>
+            <?php if ($controladoruser->getError() != '') { ?>
                 <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
             <?php } ?>
 
-            <form method="post" action="index.php">
+            <form method="post" action="index.php?accion=registro">
                 <label for="nombre">Nombre</label>
                 <input type="text" id="nombre" name="nombre" placeholder="Tu nombre"
-                       maxlength="100" required
-                       value="<?php echo htmlspecialchars($controladoruser->getNombre()); ?>">
+                       maxlength="100" required>
 
                 <label for="email">Correo electrónico</label>
                 <input type="email" id="email" name="email" placeholder="nombre@ejemplo.test"
-                       maxlength="150" required
-                       value="<?php echo htmlspecialchars($controladoruser->getEmail()); ?>">
+                       maxlength="150" required>
 
                 <label for="password">Contraseña (mínimo 8 caracteres)</label>
                 <input type="password" id="password" name="password"
@@ -48,11 +46,11 @@
                 <input type="password" id="confirmacion" name="confirmacion"
                        placeholder="Repite la contraseña" minlength="8" required>
 
-                <button type="submit" name="registrar">Registrarme</button>
+                <button type="submit">Registrarme</button>
             </form>
 
             <footer>
-                ¿Ya estás registrado? <a href="index.php">Inicia sesión</a>
+                ¿Ya estás registrado? <a href="index.php?accion=login">Inicia sesión</a>
             </footer>
         </article>
     </main>
