@@ -16,7 +16,7 @@ class UsuarioController{
     }
 
     public function comprobarAcceso(string $accion){
-        if ($accion == 'biblioteca' || $accion == 'anadir' || $accion == 'cambiar' || $accion == 'eliminar') {
+        if ($accion == 'biblioteca' || $accion == 'añadir' || $accion == 'cambiar' || $accion == 'eliminar') {
             if (!isset($_SESSION['usuario_id'])) {
                 header('Location: index.php?accion=login');
                 exit;
