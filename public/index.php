@@ -34,9 +34,13 @@ if ($accion == 'registro') {
 } elseif ($accion == 'logout') {
     $vista = $controladoruser->procesarCerrarSesion();
 } elseif ($accion == 'biblioteca') {
-    $vista = $controladorbiblio->procesar();
+    $vista = $controladorbiblio->obtenerLibro();
+    $libros = $controladorbiblio->getLibros();
+    $errores = $controladorbiblio->getErrores();
 } elseif ($accion == 'anadir') {
     $vista = $controladorbiblio->agregarLibro();
+    $libros = $controladorbiblio->getLibros();
+    $errores = $controladorbiblio->getErrores();
 /*} elseif ($accion == 'cambiar') {
     $vista = $controladorbiblio->cambiarEstado();
 } elseif ($accion == 'eliminar') {

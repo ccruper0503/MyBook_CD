@@ -5,44 +5,56 @@ use modelo\LibroModel;
 
 class BibliotecaController {
     private LibroModel $libroModel;
+    private array $libros = [];
+    private array $errores = [];
 
     public function __construct(LibroModel $libroModel) {
         $this->libroModel = $libroModel;
     }
 
-    public function procesar(): array {
-        $errores = [];
-        $accion = $_GET['accion'] ?? '';
-
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $accion === 'anadir') {
-            $errores = $this->agregarLibro();
-        }
-
-        return [
-            'errores' => $errores
-        ];
+    public function getLibros(): array {
+        return $this->libros;
     }
 
-    public function agregarLibro(): array {
-        $errores = [];
+    public function getErrores(): array {
+        return $this->errores;
+    }
+
+    public function obtenerLibro(): string {
+        $this->errores = [];
+        $this->libros = [];
 
         if (!isset($_SESSION['usuario_id'])) {
-            $errores[] = 'Debes iniciar sesión para añadir libros.';
-            return $errores;
+            $this->errores[] = 'Debes iniciar sesión para ver tu biblioteca.';
+            return 'bibliotecaview';
+        }
+
+        $this->libros = $this->libroModel->obtenerLibros((int)$_SESSION['usuario_id']);
+        return 'bibliotecaview';
+    }
+
+    public function agregarLibro(): string {
+        $this->errores = [];
+        $this->libros = [];
+
+        if (!isset($_SESSION['usuario_id'])) {
+            $this->errores[] = 'Debes iniciar sesión para añadir libros.';
+            return 'bibliotecaview';
         }
 
         $titulo = trim($_POST['titulo'] ?? '');
 
         if ($titulo === '') {
-            $errores[] = 'El título es obligatorio.';
+            $this->errores[] = 'El título es obligatorio.';
         } elseif (strlen($titulo) > 150) {
-            $errores[] = 'El título no puede tener más de 150 caracteres.';
+            $this->errores[] = 'El título no puede tener más de 150 caracteres.';
         } else {
             $this->libroModel->agregarLibro((int)$_SESSION['usuario_id'], $titulo);
             header('Location: index.php?accion=biblioteca');
             exit;
         }
 
-        return $errores;
+        $this->libros = $this->libroModel->obtenerLibros((int)$_SESSION['usuario_id']);
+        return 'bibliotecaview';
     }
 }
