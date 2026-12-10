@@ -10,12 +10,13 @@ class UsuarioModel{
     }
 
     public function obtenerEmailUsuario(string $email){
-        $sql = "SELECT * FROM usuarios where email = :email";
+        $sql = "SELECT * FROM usuarios WHERE email = :email";
         $sentencia = $this->pdo->prepare($sql);
-        $sentencia->bindParam(":email",$email);
+        $sentencia->bindParam(":email", $email);
         $sentencia->setFetchMode(PDO::FETCH_ASSOC);
         $sentencia->execute();
-        return $sentencia->fetchAll(); 
+        $usuario = $sentencia->fetch();
+        return $usuario;
     }
 
     public function crearUsuario(string $nombre, string $email, string $password){
@@ -26,8 +27,6 @@ class UsuarioModel{
         $sentencia->bindParam(":password", $password);
         return $sentencia->execute();
     }
-
-
 
 }
 

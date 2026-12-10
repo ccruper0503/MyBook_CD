@@ -3,9 +3,13 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/../config.php';
 require __DIR__ . '/../modelo/usuariomodel.php';
+require __DIR__ . '/../modelo/libromodel.php';
+require __DIR__ . '/../controlador/usuariocontroller.php';
 require __DIR__ . '/../controlador/bibliotecacontroller.php';
 
 use modelo\UsuarioModel;
+use modelo\LibroModel;
+use controlador\UsuarioController;
 use controlador\BibliotecaController;
 
 try {
@@ -15,31 +19,30 @@ try {
 }
 
 $usuario = new UsuarioModel($pdo);
-$controlador = new BibliotecaController($usuario);
+$libro = new LibroModel($pdo);
+$controladoruser = new UsuarioController($usuario);
+$controladorbiblio = new BibliotecaController($libro);
 
-$accion = $_POST['accion'] ?? 'login';
+$accion = $_GET['accion'] ?? $_POST['accion'] ?? 'login';
 
-switch ($accion) {
-    case 'registro':
-        $vista = $controlador->procesarRegistro();
-        break;
-    case 'logout':
-        $vista = $controlador->procesarCerrarSesion();
-        break;
-    case 'biblioteca':
-        $vista = $controlador->obtenerLibro();
-        break;
-    case 'anadir':
-        $vista = $controlador->agregarLibro();
-        break;
-    case 'cambiar':
-        $vista = $controlador->cambiarEstado();
-        break;
-    case 'eliminar':
-        $vista = $controlador->eliminarLibro();
-        break;
-    default:
-        $vista = $controlador->procesarLogin();
+$controladoruser->comprobarAcceso($accion);
+
+if ($accion == 'registro') {
+    $vista = $controladoruser->procesarRegistro();
+} elseif ($accion == 'login') {
+    $vista = $controladoruser->procesarLogin();
+} elseif ($accion == 'logout') {
+    $vista = $controladoruser->procesarCerrarSesion();
+} elseif ($accion == 'biblioteca') {
+    $vista = $controladorbiblio->procesar();
+} elseif ($accion == 'anadir') {
+    $vista = $controladorbiblio->agregarLibro();
+/*} elseif ($accion == 'cambiar') {
+    $vista = $controladorbiblio->cambiarEstado();
+} elseif ($accion == 'eliminar') {
+    $vista = $controladorbiblio->eliminarLibro();*/
+} else {
+    $vista = $controladoruser->procesarLogin();
 }
 require __DIR__ . '/../vista/' . $vista . '.php';
 

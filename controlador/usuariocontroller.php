@@ -1,0 +1,93 @@
+<?php
+namespace controlador;
+use modelo\UsuarioModel;
+
+class UsuarioController{
+    private UsuarioModel $usuario;
+    private string $error = '';
+
+    public function __construct(UsuarioModel $usuario)
+    {
+        $this->usuario = $usuario;
+    }
+
+    public function getError() {
+        return $this->error;
+    }
+
+    public function comprobarAcceso(string $accion){
+        if ($accion == 'biblioteca' || $accion == 'anadir' || $accion == 'cambiar' || $accion == 'eliminar') {
+            if (!isset($_SESSION['usuario_id'])) {
+                header('Location: index.php?accion=login');
+                exit;
+            }
+        }
+    }
+
+    public function procesarRegistro(){
+        if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+            return 'registroview';
+        }
+
+        $nombre = trim($_POST['nombre'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirmacion = $_POST['confirmacion'] ?? '';
+
+        if ($nombre == '' || $email == '' || $password == '' || $confirmacion == '') {
+            $this->error = 'Todos los campos son obligatorios.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->error = 'Introduce un correo electrónico válido.';
+        } elseif (strlen($password) < 8) {
+            $this->error = 'La contraseña debe tener al menos 8 caracteres.';
+        } elseif ($password !== $confirmacion) {
+            $this->error = 'Las contraseñas no coinciden.';
+        } elseif ($this->usuario->obtenerEmailUsuario($email) != false) {
+            $this->error = 'Ya existe una cuenta con ese correo.';
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $this->usuario->crearUsuario($nombre, $email, $hash);
+
+            header('Location: index.php?accion=login');
+            exit;
+        }
+
+        return 'registroview';
+    }
+
+    public function procesarLogin(){
+        if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+            return 'loginview';
+        }
+
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        if ($email == '' || $password == '') {
+            $this->error = 'Introduce el correo y la contraseña.';
+        } else {
+            $usuarioEncontrado = $this->usuario->obtenerEmailUsuario($email);
+
+            if ($usuarioEncontrado && password_verify($password, $usuarioEncontrado['password'])) {
+                $_SESSION['usuario_id'] = $usuarioEncontrado['id'];
+                $_SESSION['usuario_nombre'] = $usuarioEncontrado['nombre'];
+
+                header('Location: index.php?accion=biblioteca');
+                exit;
+            } else {
+                $this->error = 'Correo o contraseña incorrectos.';
+            }
+        }
+
+        return 'loginview';
+    }
+
+    public function procesarCerrarSesion(){
+        $_SESSION = [];
+        session_destroy();
+
+        header('Location: index.php?accion=login');
+        exit;
+    }
+}
+?>
