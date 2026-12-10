@@ -46,6 +46,30 @@
 
         <article>
             <header>
+                <h2>Estadísticas de lectura</h2>
+            </header>
+            <div class="grid">
+                <div>
+                    <small>Total</small>
+                    <p><strong><?= (int)($estadisticas['total'] ?? 0) ?></strong></p>
+                </div>
+                <div>
+                    <small>Leídos</small>
+                    <p><strong><?= (int)($estadisticas['leidos'] ?? 0) ?></strong></p>
+                </div>
+                <div>
+                    <small>Pendientes</small>
+                    <p><strong><?= (int)($estadisticas['pendientes'] ?? 0) ?></strong></p>
+                </div>
+                <div>
+                    <small>Porcentaje leído</small>
+                    <p><strong><?= ($estadisticas['porcentaje'] ?? 0) ?>%</strong></p>
+                </div>
+            </div>
+        </article>
+
+        <article>
+            <header>
                 <h2>Mis libros</h2>
             </header>
 
