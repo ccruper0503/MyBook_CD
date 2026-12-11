@@ -82,7 +82,7 @@ class BibliotecaController {
 
         if ($titulo === '') {
             $this->errores[] = 'El título es obligatorio.';
-        } elseif (strlen($titulo) > 150) {
+        } elseif (mb_strlen($titulo) > 150) {
             $this->errores[] = 'El título no puede tener más de 150 caracteres.';
         } else {
             $this->libroModel->agregarLibro((int)$_SESSION['usuario_id'], $titulo);

@@ -36,6 +36,10 @@ class UsuarioController{
 
         if ($nombre == '' || $email == '' || $password == '' || $confirmacion == '') {
             $this->error = 'Todos los campos son obligatorios.';
+        } elseif (mb_strlen($nombre) > 100) {
+            $this->error = 'El nombre no puede tener más de 100 caracteres.';
+        } elseif (mb_strlen($email) > 150) {
+            $this->error = 'El correo no puede tener más de 150 caracteres.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->error = 'Introduce un correo electrónico válido.';
         } elseif (strlen($password) < 8) {
