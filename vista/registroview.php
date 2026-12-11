@@ -25,7 +25,7 @@
                 <p>Regístrate para guardar tu biblioteca personal.</p>
             </header>
 
-            <?php if ($controladoruser->getError() != '') { ?>
+            <?php if ($controladoruser->getError()) { ?>
                 <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
             <?php } ?>
 
