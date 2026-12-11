@@ -42,7 +42,7 @@ class UsuarioController{
             $this->error = 'El correo no puede tener más de 150 caracteres.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $this->error = 'Introduce un correo electrónico válido.';
-        } elseif (strlen($password) < 8) {
+        } elseif (mb_strlen($password) < 8) {
             $this->error = 'La contraseña debe tener al menos 8 caracteres.';
         } elseif ($password !== $confirmacion) {
             $this->error = 'Las contraseñas no coinciden.';
@@ -72,14 +72,18 @@ class UsuarioController{
         } else {
             $usuarioEncontrado = $this->usuario->obtenerEmailUsuario($email);
 
-            if ($usuarioEncontrado && password_verify($password, $usuarioEncontrado['password'])) {
+            if ($usuarioEncontrado == false) {
+                $this->error = 'Correo o contraseña incorrectos.';
+            } 
+            elseif (!password_verify($password, $usuarioEncontrado['password'])) {
+                $this->error = 'Correo o contraseña incorrectos.';
+            } 
+            else {
                 $_SESSION['usuario_id'] = $usuarioEncontrado['id'];
                 $_SESSION['usuario_nombre'] = $usuarioEncontrado['nombre'];
 
                 header('Location: index.php?accion=biblioteca');
                 exit;
-            } else {
-                $this->error = 'Correo o contraseña incorrectos.';
             }
         }
 

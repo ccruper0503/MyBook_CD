@@ -23,7 +23,16 @@ $libro = new LibroModel($pdo);
 $controladoruser = new UsuarioController($usuario);
 $controladorbiblio = new BibliotecaController($libro);
 
-$accion = $_GET['accion'] ?? $_POST['accion'] ?? 'login';
+$accionGet = $_GET['accion'] ?? '';
+$accionPost = $_POST['accion'] ?? '';
+
+if ($accionGet != '') {
+    $accion = $accionGet;
+} elseif ($accionPost != '') {
+    $accion = $accionPost;
+} else {
+    $accion = 'login';
+}
 
 $controladoruser->comprobarAcceso($accion);
 
