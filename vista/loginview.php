@@ -26,7 +26,7 @@
                 <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
             <?php } ?>
 
-            <form method="post" action="index.php?accion=login">
+            <form method="post" action="index.php?accion=login" novalidate>
                 <label for="email">Correo electrónico</label>
                 <input type="email" id="email" name="email" placeholder="nombre@ejemplo.test"
                        maxlength="150" required>

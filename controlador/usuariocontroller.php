@@ -49,8 +49,7 @@ class UsuarioController{
         } elseif ($this->usuario->obtenerEmailUsuario($email) != false) {
             $this->error = 'Ya existe una cuenta con ese correo.';
         } else {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
-            $this->usuario->crearUsuario($nombre, $email, $hash);
+            $this->usuario->crearUsuario($nombre, $email, $password);
 
             header('Location: index.php?accion=login');
             exit;

@@ -20,11 +20,13 @@ class UsuarioModel{
     }
 
     public function crearUsuario(string $nombre, string $email, string $password){
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+
         $sql = "INSERT INTO usuarios (nombre, email, password) VALUES (:nombre, :email, :password)";
         $sentencia = $this->pdo->prepare($sql);
         $sentencia->bindParam(":nombre", $nombre);
         $sentencia->bindParam(":email", $email);
-        $sentencia->bindParam(":password", $password);
+        $sentencia->bindParam(":password", $hash);
         return $sentencia->execute();
     }
 

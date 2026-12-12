@@ -60,11 +60,6 @@ class BibliotecaController {
         $this->errores = [];
         $this->libros = [];
 
-        if (!isset($_SESSION['usuario_id'])) {
-            $this->errores[] = 'Debes iniciar sesión para ver tu biblioteca.';
-            return 'bibliotecaview';
-        }
-
         $this->cargarLibros();
         return 'bibliotecaview';
     }
@@ -72,11 +67,6 @@ class BibliotecaController {
     public function agregarLibro(): string {
         $this->errores = [];
         $this->libros = [];
-
-        if (!isset($_SESSION['usuario_id'])) {
-            $this->errores[] = 'Debes iniciar sesión para añadir libros.';
-            return 'bibliotecaview';
-        }
 
         $titulo = trim($_POST['titulo'] ?? '');
 
@@ -98,11 +88,6 @@ class BibliotecaController {
         $this->errores = [];
         $this->libros = [];
 
-        if (!isset($_SESSION['usuario_id'])) {
-            $this->errores[] = 'Debes iniciar sesión para cambiar el estado.';
-            return 'bibliotecaview';
-        }
-
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = (int)($_POST['id'] ?? 0);
             $leido = (int)($_POST['leido'] ?? 0);
@@ -123,11 +108,6 @@ class BibliotecaController {
     public function eliminarLibro(): string {
         $this->errores = [];
         $this->libros = [];
-
-        if (!isset($_SESSION['usuario_id'])) {
-            $this->errores[] = 'Debes iniciar sesión para eliminar libros.';
-            return 'bibliotecaview';
-        }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = (int)($_POST['id'] ?? 0);

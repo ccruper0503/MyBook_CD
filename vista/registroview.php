@@ -29,7 +29,7 @@
                 <p role="alert"><mark><?php echo $controladoruser->getError(); ?></mark></p>
             <?php } ?>
 
-            <form method="post" action="index.php?accion=registro">
+            <form method="post" action="index.php?accion=registro" novalidate>
                 <label for="nombre">Nombre</label>
                 <input type="text" id="nombre" name="nombre" placeholder="Tu nombre"
                        maxlength="100" required>
